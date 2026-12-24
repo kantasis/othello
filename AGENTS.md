@@ -4,6 +4,41 @@ These instructions apply throughout this repository. Read `README.md` for
 local setup and check `git status --short --branch` before editing. Preserve
 unrelated changes.
 
+## Agent workflow
+
+1. **Never push to `master`.** Before editing, run `git fetch origin master`
+   and create a fresh branch for each task with
+   `git switch --no-track -c <branch> origin/master`.
+2. Use your agent name and a short lowercase title with hyphens between
+   words. Include the issue number only when working on a specific issue.
+   Git forbids spaces and colons in branch names, so keep that punctuation
+   in the pull request title.
+
+   | Task | Branch | Pull request title |
+   | --- | --- | --- |
+   | Issue #42 | `codex/42-validate-moves` | `42: Validate moves` |
+   | No issue | `codex/validate-moves` | `Validate moves` |
+
+3. After implementation and verification, commit the task changes, push
+   only the task branch and open a pull request targeting `master`.
+   Summarize the changes and checks, and link the issue when applicable.
+
+## Coding guidelines
+
+- Write clear, readable code. Use descriptive names and straightforward logic.
+- Do one thing per line. Separate assignments, function calls with side
+  effects and control flow when they perform distinct actions.
+- Do not use Python comprehensions. Use explicit loops for lists, sets
+  and dictionaries.
+- Never supply default values for environment variables in code or
+  configuration. Validate required settings at startup and identify any
+  missing variable by name without exposing its value.
+- Keep functions short and focused on a single responsibility.
+- Fail early and gracefully. Validate inputs before changing state and
+  return useful errors without leaking sensitive details.
+- Use guard clauses to exit early on invalid inputs or exceptional cases.
+  Keep the main path shallow and easy to follow.
+
 ## Plan the change
 
 The current app handles registration, sign-in, a private home page and
